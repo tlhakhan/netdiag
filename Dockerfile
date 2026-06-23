@@ -3,9 +3,11 @@ FROM ubuntu:26.04
 ARG TARGETARCH
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    apache2-utils \
     ca-certificates \
     curl \
     dnsutils \
+    iperf3 \
     iproute2 \
     iputils-ping \
     jq \
@@ -35,5 +37,16 @@ RUN ETCD_VERSION=$(curl -fsSL https://api.github.com/repos/etcd-io/etcd/releases
      | tar -xz --strip-components=1 -C /usr/local/bin \
          "etcd-${ETCD_VERSION}-linux-${TARGETARCH}/etcdctl" \
          "etcd-${ETCD_VERSION}-linux-${TARGETARCH}/etcdutl"
+
+RUN GRPCURL_VERSION=$(curl -fsSL https://api.github.com/repos/fullstorydev/grpcurl/releases/latest | jq -r .tag_name) \
+  && GRPCURL_ARCH=$([ "${TARGETARCH}" = "amd64" ] && echo "x86_64" || echo "${TARGETARCH}") \
+  && curl -fsSL "https://github.com/fullstorydev/grpcurl/releases/download/${GRPCURL_VERSION}/grpcurl_${GRPCURL_VERSION#v}_linux_${GRPCURL_ARCH}.tar.gz" \
+     | tar -xz -C /usr/local/bin grpcurl
+
+RUN FORTIO_VERSION=$(curl -fsSL https://api.github.com/repos/fortio/fortio/releases/latest | jq -r .tag_name) \
+  && curl -fsSL "https://github.com/fortio/fortio/releases/download/${FORTIO_VERSION}/fortio-linux_${TARGETARCH}-${FORTIO_VERSION#v}.tgz" \
+     | tar -xz -C /usr/local/bin --strip-components=2 "usr/bin/fortio"
+
+WORKDIR /root
 
 CMD ["/bin/bash"]
