@@ -1,0 +1,6 @@
+*.tar
+.DS_Store
+.idea/
+*.swp
+*.swo
+*~
