@@ -42,32 +42,13 @@ docker pull ghcr.io/tlhakhan/netdiag:latest
 docker pull tlhakhan/netdiag:latest
 ```
 
-## Local Testing (docker-2.local)
-
-SSH into the Docker host, then clone the repo and build:
-
-```bash
-ssh docker-2.local
-git clone https://github.com/tlhakhan/netdiag.git
-cd netdiag
-docker build -t netdiag:test .
-```
-
-Run interactively:
-
-```bash
-docker run --rm -it netdiag:test bash
-```
-
 ## GitHub Actions
 
 The workflow in [.github/workflows/build-and-push.yml](.github/workflows/build-and-push.yml) builds a multi-arch image (`linux/amd64` + `linux/arm64`) and pushes to both GHCR and Docker Hub.
 
 | Trigger | Result |
 |---------|--------|
-| Push to `main` | Pushes `:latest` |
-| Push tag `v1.2.3` | Pushes `:1.2.3` and `:1.2` |
-| Pull request | Build only, no push |
+| Push tag `v1.2.3` | Builds multi-arch image, pushes `:1.2.3`, `:1.2`, and `:latest`; creates GitHub release with auto-generated notes |
 
 ### Setting up Docker Hub secrets
 
