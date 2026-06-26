@@ -49,4 +49,4 @@ RUN FORTIO_VERSION=$(curl -fsSL https://api.github.com/repos/fortio/fortio/relea
 
 WORKDIR /root
 
-CMD ["/bin/bash"]
+CMD ["sleep", "3600"]
