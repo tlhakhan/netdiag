@@ -44,18 +44,4 @@ docker pull tlhakhan/netdiag:latest
 
 ## GitHub Actions
 
-The workflow in [.github/workflows/build-and-push.yml](.github/workflows/build-and-push.yml) builds a multi-arch image (`linux/amd64` + `linux/arm64`) and pushes to both GHCR and Docker Hub.
-
-| Trigger | Result |
-|---------|--------|
-| Push tag `v1.2.3` | Builds multi-arch image, pushes `:1.2.3`, `:1.2`, and `:latest`; creates GitHub release with auto-generated notes |
-
-### Setting up Docker Hub secrets
-
-1. Go to [Docker Hub](https://hub.docker.com) → Account Settings → Security → **New Access Token**
-2. Set permissions to **Read & Write**, copy the token
-3. In this GitHub repo go to **Settings → Secrets and variables → Actions** and add:
-   - `DOCKERHUB_USERNAME` — your Docker Hub username
-   - `DOCKERHUB_TOKEN` — the access token from step 2
-
-GHCR requires no setup — the workflow uses the built-in `GITHUB_TOKEN`.
+See the [GitHub Actions wiki page](https://github.com/tlhakhan/netdiag/wiki/GitHub-Actions) for workflow details and setup instructions.
