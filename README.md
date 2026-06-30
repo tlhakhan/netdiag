@@ -44,4 +44,4 @@ docker pull tlhakhan/netdiag:latest
 
 ## GitHub Actions
 
-See the [GitHub Actions wiki page](https://github.com/tlhakhan/netdiag/wiki/GitHub-Actions) for workflow details and setup instructions.
+See the [GitHub Actions wiki page](https://github.com/tlhakhan/netdiag/wiki) for workflow details and setup instructions.
