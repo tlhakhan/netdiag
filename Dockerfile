@@ -47,6 +47,11 @@ RUN FORTIO_VERSION=$(curl -fsSL https://api.github.com/repos/fortio/fortio/relea
   && curl -fsSL "https://github.com/fortio/fortio/releases/download/${FORTIO_VERSION}/fortio-linux_${TARGETARCH}-${FORTIO_VERSION#v}.tgz" \
      | tar -xz -C /usr/local/bin --strip-components=2 "usr/bin/fortio"
 
+# Signal-aware sleep so PID 1 exits cleanly on SIGTERM instead of waiting out docker stop
+RUN SLEEP_VERSION=$(curl -fsSL https://api.github.com/repos/tlhakhan/sleep/releases/latest | jq -r .tag_name) \
+  && curl -fsSL "https://github.com/tlhakhan/sleep/releases/download/${SLEEP_VERSION}/sleep_${SLEEP_VERSION#v}_linux_${TARGETARCH}.tar.gz" \
+     | tar -xz -C /usr/local/bin sleep
+
 WORKDIR /root
 
-CMD ["sleep", "3600"]
+CMD ["/usr/local/bin/sleep", "3600"]
